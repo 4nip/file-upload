@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block judul %}Masuk - TokoBuku Kampus{% endblock %}
+{% block isi %}
+<h1>Masuk</h1>
+<form method="post" class="kartu">
+  <label>Username <input name="username" autocomplete="username" required></label>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <button type="submit">Masuk</button>
+</form>
+<p class="catatan">Akun uji lab: <code>mahasiswa</code> / <code>mhs12345</code> dan
+<code>admin</code> / <code>admin12345</code>.</p>
+{% endblock %}

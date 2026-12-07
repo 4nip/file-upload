@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}TokoBuku Kampus{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <strong>TokoBuku Kampus</strong>
+    <span class="badge">LAB RENTAN - 127.0.0.1</span>
+    <nav>
+      {% if session.get('user') %}
+        <a href="{{ url_for('profil') }}">Profil</a>
+        <a href="{{ url_for('lihat_penanda') }}">Penanda lab</a>
+        <a href="{{ url_for('logout') }}">Keluar ({{ session['user'] }})</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% with pesan = get_flashed_messages() %}
+      {% for m in pesan %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block isi %}{% endblock %}
+  </main>
+</body>
+</html>

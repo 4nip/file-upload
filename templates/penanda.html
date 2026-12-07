@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block judul %}Penanda Lab - TokoBuku Kampus{% endblock %}
+{% block isi %}
+<h1>Penanda Lab</h1>
+<p>Berkas <code>data/penanda.txt</code> adalah file milik aplikasi yang <strong>tidak boleh berubah</strong>
+akibat unggahan pengguna.</p>
+<div class="kartu">
+  <p>Isi saat ini:</p>
+  <pre>{{ isi }}</pre>
+  {% if isi == asli %}
+    <p class="ok">Status: utuh (tidak berubah).</p>
+  {% else %}
+    <p class="bahaya">Status: BERUBAH. Berkas aplikasi telah tertimpa.</p>
+  {% endif %}
+</div>
+{% endblock %}

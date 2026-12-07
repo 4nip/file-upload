@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block judul %}Profil - TokoBuku Kampus{% endblock %}
+{% block isi %}
+<h1>Profil: {{ user }}</h1>
+
+<div class="kartu">
+  <h2>Foto profil saat ini</h2>
+  {% if avatar %}
+    {# 'avatar' berisi nama file (versi rentan) atau nama acak (versi aman) #}
+    <p>Berkas: <code>{{ avatar }}</code></p>
+    <p><a href="{{ avatar_url }}" id="tautan-berkas">Buka berkas</a></p>
+    <img src="{{ avatar_url }}" alt="foto profil" class="avatar">
+  {% else %}
+    <p>Belum ada foto profil.</p>
+  {% endif %}
+</div>
+
+<h2>Unggah foto profil</h2>
+<form action="{{ url_for('upload_foto') }}" method="post" enctype="multipart/form-data" class="kartu">
+  <input type="hidden" name="folder" value="avatar">
+  <input type="file" name="berkas" accept=".jpg,.jpeg,.png" required>
+  <button type="submit">Unggah</button>
+  <p class="catatan">Hanya JPG atau PNG (maks. 2 MB).</p>
+</form>
+{% endblock %}
